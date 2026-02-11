@@ -5,6 +5,8 @@ import ProjectItem from "../components/project-item"
 import { projects } from "../data/projects.data"
 
 
+
+
 const ProjectsPage = () => {
     return (
         <>
@@ -34,12 +36,17 @@ const ProjectsPage = () => {
                         </p>
                     </div>
                     {
+
                         projects.map((project, index) => (
                             <div className="col-lg-4 col-md-4 col-sm-6">
                                 <ProjectItem project={project} key={index} />
                             </div>
                         ))
                     }
+
+                    
+
+
                 </div>
             </section>
             <Footer />

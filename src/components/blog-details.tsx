@@ -1,6 +1,7 @@
 import { useParams } from "react-router";
 import { blogs } from "../data/blogs.data";
 
+
 const BlogDetails = () => {
     const { slug } = useParams();
 
@@ -20,7 +21,7 @@ const BlogDetails = () => {
 
                      
                         <div className="blog-image mb-4">
-                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e"
+                            <img src={blog.image_url}
                                 alt="Construction Site"
                                 className="img-fluid rounded"/>
                         </div>
@@ -28,15 +29,15 @@ const BlogDetails = () => {
                         
                         <div className="blog-meta mb-3">
                             <span><i className="bi bi-person"></i> Admin</span>
-                            <span><i className="bi bi-calendar"></i> 03 Feb 2026</span>
+                            <span><i className="bi bi-calendar"></i> {blog.date}</span>
                             <span><i className="bi bi-folder"></i> Construction</span>
                         </div>
 
                      
                         <h1 className="blog-title">
-                            A Step-by-Step Guide to Obtaining GHMC Building Construction Permission
-                            via TS-BPASS | Uncut Homes
-                        </h1>
+                            {blog.heading}
+                            
+                             </h1>
 
                        
                         <div className="blog-content mt-4">

@@ -4,8 +4,15 @@ import Footer from "../components/footer"
 import { NavLink } from "react-router"
 import { projects } from "../data/projects.data"
 import { blogs } from "../data/blogs.data"
+import { useState } from "react";
+
 
 const HomePage = () => {
+
+    const [search, setSearch] = useState("");
+    const [visibleCount, setVisibleCount] = useState(3);
+
+
     return (
         <>
             <Header />
@@ -108,14 +115,34 @@ const HomePage = () => {
                             Explore all the different types of apartments so you can choose the best option for you
                         </p>
                     </div>
+                    <input
+                        type="text"
+                        className="form-control mb-4"
+                        placeholder="Search Projects..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+
                     {
-                        projects.map((project, index) => (
+                        projects.slice(0, visibleCount).filter((project) =>
+                            project.name.toLowerCase().includes(search.toLowerCase())
+                        ).map((project, index) => (
                             <div className="col-lg-4 col-md-4 col-sm-6">
                                 <ProjectItem project={project} key={index} />
                             </div>
                         ))
                     }
+                    <div className="text-center mt-4">
+                        <button
+                            className="btn btn-primary"
+                            onClick={() => setVisibleCount(visibleCount + 3)}
+                        >
+                            Load More
+                        </button>
+                    </div>
+
                 </div>
+
             </section>
             <section className="values-section py-5">
                 <div className="container">
@@ -212,43 +239,43 @@ const HomePage = () => {
                 </div>
             </section>
             <section className="blog-section-premium py-5">
-                            <div className="container">
-            
-            
-                                <div className="text-center mb-5">
-                                    <h2 className="fw-bold display-6">LATEST INSIGHTS &MARKET UPDATES</h2>
-            
-                                    <p className="blog-subtitle">
-                                        Expert opinions, property trends & smart investment guidance
-                                    </p>
+                <div className="container">
+
+
+                    <div className="text-center mb-5">
+                        <h2 className="fw-bold display-6">LATEST INSIGHTS &MARKET UPDATES</h2>
+
+                        <p className="blog-subtitle">
+                            Expert opinions, property trends & smart investment guidance
+                        </p>
+                    </div>
+                    <div className="row g-4">
+                        {blogs.map((blog, index) => (
+                            <div className="col-lg-4 col-md-6" key={index}>
+                                <div className="premium-blog-card">
+                                    <div className="blog-img">
+                                        <img src={blog.image_url} alt={blog.heading} />
+
+                                    </div>
+
+                                    <div className="blog-body">
+                                        <span className="blog-date">{blog.date}</span>
+                                        <h5>{blog.heading}</h5>
+                                        <p>{blog.description}</p>
+
+                                        <NavLink to={`/blogs/${blog.slug}`} className="blog-link">
+                                            Read Full Article →
+                                        </NavLink>
+                                    </div>
                                 </div>
-                                <div className="row g-4">
-                                    {blogs.map((blog, index) => (
-                                        <div className="col-lg-4 col-md-6" key={index}>
-                                            <div className="premium-blog-card">
-                                                <div className="blog-img">
-                                                    <img src={blog.image_url} alt={blog.heading} />
-                                                   
-                                                </div>
-            
-                                                <div className="blog-body">
-                                                    <span className="blog-date">{blog.date}</span>
-                                                    <h5>{blog.heading}</h5>
-                                                    <p>{blog.description}</p>
-            
-                                                    <NavLink to={`/blogs/${blog.slug}`} className="blog-link">
-                                                        Read Full Article →
-                                                    </NavLink>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-            
-            
-            
                             </div>
-                        </section>
+                        ))}
+                    </div>
+
+
+
+                </div>
+            </section>
 
 
             <section className="testimonials-section py-5 ">
