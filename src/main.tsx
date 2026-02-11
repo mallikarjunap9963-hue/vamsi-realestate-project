@@ -9,7 +9,7 @@ import BlogsPage from "./pages/blogs"
 import ContactUsPage from "./pages/contact-us"
 import ProjectDetailPage from "./components/project-details"
 import UseStatePage from "./pages/usestate"
-import BlogsPageDetailPage from "./pages/blogs"
+import BlogsPageDetailPage from "./components/blog-details"
 
 
 
